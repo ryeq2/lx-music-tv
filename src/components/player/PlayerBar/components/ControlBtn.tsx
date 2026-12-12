@@ -1,3 +1,4 @@
+// Modified for unofficial LX Music TV by ryeq2, 2026-12-12. See MODIFICATIONS.md.
 import { TouchableOpacity } from 'react-native'
 import { Icon } from '@/components/common/Icon'
 import { useIsPlay } from '@/store/player/hook'

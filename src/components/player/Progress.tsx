@@ -1,3 +1,4 @@
+// Modified for unofficial LX Music TV by ryeq2, 2026-12-12. See MODIFICATIONS.md.
 import { isTV } from '@/utils/tv'
 import TVSeekBar from '@/components/tv/TVSeekBar'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
