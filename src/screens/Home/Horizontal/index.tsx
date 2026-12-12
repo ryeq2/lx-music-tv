@@ -1,3 +1,4 @@
+// Modified for unofficial LX Music TV by ryeq2, 2026-12-12. See MODIFICATIONS.md.
 import { isTV } from '@/utils/tv'
 import { View } from 'react-native'
 import Aside from './Aside'
