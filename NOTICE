@@ -1,0 +1,19 @@
+LX Music TV — unofficial Android TV adaptation
+
+Based on LX Music Mobile v1.9.4 by lyswhut and upstream contributors.
+Upstream: https://github.com/lyswhut/lx-music-mobile
+Upstream release source commit: c7ea485b7c4009fb708c043b4003269ddbe1b54f
+Original Apache License 2.0 text is retained in LICENSE.
+Original README and its additional terms are retained in docs/.
+All existing upstream copyright and attribution notices remain applicable.
+
+This repository contains modifications maintained by ryeq2 for Android TV:
+remote focus/navigation, TV layout, LAN source management, keyboard and playback controls.
+This is an unofficial derivative and does not imply upstream endorsement.
+Modification date: 2026-12-12. See MODIFICATIONS.md and CHANGELOG_TV.md.
+
+Additional bundled components keep their own licences:
+qrcode-generator 1.4.4: Copyright (c) 2009 Kazuhiko Arase, MIT.
+pinyin-pro 3.26.0: Copyright (c) 2022-present zh-lx, MIT.
+NanoHTTPD 2.3.1: BSD-3-Clause; copyright notices in third_party/licenses/NanoHTTPD.txt.
+See THIRD_PARTY_NOTICES.md for source URLs and dependency attribution scope.

@@ -1,3 +1,4 @@
+// Modified for unofficial LX Music TV by ryeq2, 2026-12-12. See MODIFICATIONS.md.
 module.exports = {
   presets: ['module:@react-native/babel-preset'],
   plugins: [
