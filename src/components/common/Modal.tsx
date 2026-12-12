@@ -1,3 +1,4 @@
+// Modified for unofficial LX Music TV by ryeq2, 2026-12-12. See MODIFICATIONS.md.
 // import { createStyle } from '@/utils/tools'
 import { isTV } from '@/utils/tv'
 import { useImperativeHandle, forwardRef, useState, useMemo, useRef, useEffect, useCallback } from 'react'
