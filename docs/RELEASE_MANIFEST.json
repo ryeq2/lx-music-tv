@@ -20,7 +20,8 @@
         "size": 33555882,
         "sha256": "a5214877c5fa637780d0f21ab75ad81f67b4a2a87c248d370afe86815888b236"
       }
-    ]
+    ],
+    "tagCommit": "e846e62f5896a567d55de4eaf0909ce826c84cc5"
   },
   {
     "tag": "v1.9.4-tv.2",
@@ -43,7 +44,8 @@
         "size": 33599835,
         "sha256": "e31d89d2dd70b656129e920f33ca8bb7c817f9668ac10df1c85d31645c5a6755"
       }
-    ]
+    ],
+    "tagCommit": "be4bfbe3918d1a43cddcbae917a88917f52470bf"
   },
   {
     "tag": "v1.9.4-tv.3",
@@ -66,7 +68,8 @@
         "size": 33601864,
         "sha256": "83321ee9fb8776927680a2c19d242407055d82b4968286fcd0661fc772067437"
       }
-    ]
+    ],
+    "tagCommit": "2690a5ca7a4cc96197d1a35f1eb5aaa6f1a8dcce"
   },
   {
     "tag": "v1.9.4-tv.4",
@@ -89,7 +92,8 @@
         "size": 33869620,
         "sha256": "bdc90d995e4feb03a001603d34d443abc1e3f4619fe78daf5d893973db848602"
       }
-    ]
+    ],
+    "tagCommit": "3afa85f3161b5b1bbb8d34c6bb94b29c62f031b3"
   },
   {
     "tag": "v1.9.4-tv.5",
@@ -112,6 +116,7 @@
         "size": 33871910,
         "sha256": "e1240ff86780d542977e29d6b30dfd651f93e7d6d0a25f4ffe6a4d270f869de8"
       }
-    ]
+    ],
+    "tagCommit": "86d1feaeb6f0f5ba534aa7f6de6789e04bb92c8e"
   }
 ]
