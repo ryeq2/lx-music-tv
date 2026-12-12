@@ -1,0 +1,117 @@
+[
+  {
+    "tag": "v1.9.4-tv.1",
+    "sourceCommit": "4132e05c1f11aa2dae8ca383621918fbdc344719",
+    "originalCi": "https://github.com/ryeq2/lx-music-mobile/actions/runs/48941579000",
+    "originalRelease": "https://github.com/ryeq2/lx-music-mobile/releases/tag/v1.9.4-tv.1",
+    "files": [
+      {
+        "name": "lx-music-mobile-v1.9.4-arm64-v8a.apk",
+        "size": 18597434,
+        "sha256": "eb9b252dc395369721f7749682c1ba8c172237edd456de0d7b9b6bc3ad792cf9"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-armeabi-v7a.apk",
+        "size": 17590528,
+        "sha256": "01e134b4dbdfc1143725d4a7922e0b055368b9005dc71b2b28c16a241b0c93e6"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-universal.apk",
+        "size": 33555882,
+        "sha256": "a5214877c5fa637780d0f21ab75ad81f67b4a2a87c248d370afe86815888b236"
+      }
+    ]
+  },
+  {
+    "tag": "v1.9.4-tv.2",
+    "sourceCommit": "81db1602795c75ee37d19bd6b09ad165226f53a8",
+    "originalCi": "https://github.com/ryeq2/lx-music-mobile/actions/runs/48946762062",
+    "originalRelease": "https://github.com/ryeq2/lx-music-mobile/releases/tag/v1.9.4-tv.2",
+    "files": [
+      {
+        "name": "lx-music-mobile-v1.9.4-arm64-v8a.apk",
+        "size": 18641405,
+        "sha256": "fc9aaeaaec86c39be2fc4be5094b5b9c4742efeb539f7138fd22685f7f12e6fa"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-armeabi-v7a.apk",
+        "size": 17634483,
+        "sha256": "68934fbbec80cdba9f4983152f38db98b7673efbf858557de12cf3eb36ed3826"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-universal.apk",
+        "size": 33599835,
+        "sha256": "e31d89d2dd70b656129e920f33ca8bb7c817f9668ac10df1c85d31645c5a6755"
+      }
+    ]
+  },
+  {
+    "tag": "v1.9.4-tv.3",
+    "sourceCommit": "19d59d684854a7549ac309ed6ee80e6a4f429540",
+    "originalCi": "https://github.com/ryeq2/lx-music-mobile/actions/runs/48950986412",
+    "originalRelease": "https://github.com/ryeq2/lx-music-mobile/releases/tag/v1.9.4-tv.3",
+    "files": [
+      {
+        "name": "lx-music-mobile-v1.9.4-arm64-v8a.apk",
+        "size": 18643470,
+        "sha256": "889fd7075baee886334e6ff98d3e61d71228d3c66da3f033cbc7f76f9c861044"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-armeabi-v7a.apk",
+        "size": 17636550,
+        "sha256": "e02c4c1bb0036e7917c3517c8fac6fe2182fc764e79b2e3cd541e576eab3151b"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-universal.apk",
+        "size": 33601864,
+        "sha256": "83321ee9fb8776927680a2c19d242407055d82b4968286fcd0661fc772067437"
+      }
+    ]
+  },
+  {
+    "tag": "v1.9.4-tv.4",
+    "sourceCommit": "1aa6d44cb6f6af65ad2e52651c526f43fef4c6f3",
+    "originalCi": "https://github.com/ryeq2/lx-music-mobile/actions/runs/48955054853",
+    "originalRelease": "https://github.com/ryeq2/lx-music-mobile/releases/tag/v1.9.4-tv.4",
+    "files": [
+      {
+        "name": "lx-music-mobile-v1.9.4-arm64-v8a.apk",
+        "size": 18911197,
+        "sha256": "e2115d32e55886cd39f90ed53b2cd162ab05fad48a43fb248a8ad5ee8195d1f2"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-armeabi-v7a.apk",
+        "size": 17904291,
+        "sha256": "34bb4e944dbe9151354785c7c28ff38ba492b66a85fb3517e1e00bb32a9104fd"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-universal.apk",
+        "size": 33869620,
+        "sha256": "bdc90d995e4feb03a001603d34d443abc1e3f4619fe78daf5d893973db848602"
+      }
+    ]
+  },
+  {
+    "tag": "v1.9.4-tv.5",
+    "sourceCommit": "9dd8ff57b11ac2e722c01c882b223817d705b09c",
+    "originalCi": "https://github.com/ryeq2/lx-music-mobile/actions/runs/48958017650",
+    "originalRelease": "https://github.com/ryeq2/lx-music-mobile/releases/tag/v1.9.4-tv.5",
+    "files": [
+      {
+        "name": "lx-music-mobile-v1.9.4-arm64-v8a.apk",
+        "size": 18913492,
+        "sha256": "6a8137a2ce6547ebfbc6fefc291aa1472c4c23be6ca413f208d908a492db839a"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-armeabi-v7a.apk",
+        "size": 17906601,
+        "sha256": "9fa12b7b463136f36b0b992c25740a60a30921f78beb2acd0275b8be59998a88"
+      },
+      {
+        "name": "lx-music-mobile-v1.9.4-universal.apk",
+        "size": 33871910,
+        "sha256": "e1240ff86780d542977e29d6b30dfd651f93e7d6d0a25f4ffe6a4d270f869de8"
+      }
+    ]
+  }
+]

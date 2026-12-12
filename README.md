@@ -1,117 +1,78 @@
-<p align="center"><a href="https://github.com/lyswhut/lx-music-mobile"><img width="200" src="https://github.com/lyswhut/lx-music-mobile/blob/master/doc/images/icon.png" alt="lx-music logo"></a></p>
+# LX Music TV（非官方电视适配版）
 
-<h1 align="center">LX Music 移动版</h1>
+基于 [lyswhut/lx-music-mobile](https://github.com/lyswhut/lx-music-mobile) v1.9.4 的 Android TV 适配分支，由 [ryeq2](https://github.com/ryeq2) 维护。**本仓库不是 LX Music 官方项目，与原作者不存在官方合作或背书关系。** 上游作者及贡献者保留原有权利；TV 改动说明见 [MODIFICATIONS.md](MODIFICATIONS.md)。
 
-<p align="center">
-  <a href="https://github.com/lyswhut/lx-music-mobile/releases"><img src="https://img.shields.io/github/release/lyswhut/lx-music-mobile" alt="Release version"></a>
-  <a href="https://github.com/lyswhut/lx-music-mobile/actions/workflows/release.yml"><img src="https://github.com/lyswhut/lx-music-mobile/workflows/Build/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/lyswhut/lx-music-mobile/actions/workflows/beta-pack.yml"><img src="https://github.com/lyswhut/lx-music-mobile/workflows/Build%20Beta/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/facebook/react-native"><img src="https://img.shields.io/github/package-json/dependency-version/lyswhut/lx-music-mobile/react-native/master" alt="React native version"></a>
-  <!-- <a href="https://github.com/lyswhut/lx-music-mobile/releases"><img src="https://img.shields.io/github/downloads/lyswhut/lx-music-mobile/latest/total" alt="Downloads"></a> -->
-  <a href="https://github.com/lyswhut/lx-music-mobile/tree/dev"><img src="https://img.shields.io/github/package-json/v/lyswhut/lx-music-mobile/dev" alt="Dev branch version"></a>
-  <!-- <a href="https://github.com/lyswhut/lx-music-mobile/blob/master/LICENSE"><img src="https://img.shields.io/github/license/lyswhut/lx-music-mobile" alt="License"></a> -->
-</p>
+本仓库源码主分支为 `main`。历史测试包 tv.1–tv.5 的版本标签基于各自构建提交，附加许可/归属说明与修改标记（不改功能），不是统一指向当前主分支。
 
-<p align="center">一个基于 React Native 开发的音乐软件</p>
+## 下载与安装
 
-## 说明
+[发布页面](https://github.com/ryeq2/lx-music-tv/releases)提供 ARMv7、ARM64、通用 APK 和 SHA256 校验文件。当前最新测试版为 **1.9.4-tv.5**。
 
-所用技术栈：
+| 文件 | 适用情况 |
+| --- | --- |
+| `*-armeabi-v7a.apk` | 使用 32 位 Android 系统的电视、盒子 |
+| `*-arm64-v8a.apk` | 64 位 Android 系统，或 ARM64 手机测试 |
+| `*-universal.apk` | 含 ARMv7 和 ARM64 原生库，不确定架构时可先尝试；体积较大 |
 
-- React Native
-- Redux
+最低 Android 5.0（API 21）。CPU 是 64 位不代表系统支持 64 位应用；有些电视应使用 ARMv7 包。**升级时优先继续使用同一架构包**：原工程的通用包和分架构包 versionCode 采用不同编码，换架构可能被系统判断为版本降级。
 
-已支持的平台：
+- 名称：LX Music TV；包名：`cn.toside.music.mobile.tv`，可与官方手机版共存。
+- 历史测试包使用仓库自带 Android debug keystore，不是官方签名，也不应作为正式生产密钥。该测试密钥是公开的，不能用来认证发布者身份。覆盖升级要求包名、签名相同且版本号不降低。
+- 不预置音乐源，不提供音频破解、付费绕过或第三方源的可用性保证。播放取决于用户配置的合法可用源。
+- TV 版在电视和手机上均固定横屏。不会自动继承官方手机版的数据。
 
-- Android 5 及以上
+## 遥控器操作
 
-***注：目前没有计划支持 iOS 和 HarmonyOS NEXT**。*<br>
-*桌面版项目地址：<https://github.com/lyswhut/lx-music-desktop>*<br>
-*LX Music 项目发展调整与新项目计划：https://github.com/lyswhut/lx-music-desktop/issues/1912*
+| 操作 | 效果 |
+| --- | --- |
+| 方向键 / 确认 / 返回 | 移动焦点、执行、返回 |
+| 单击搜索框 | 打开内置字母数字键盘 |
+| 双击搜索框（约 350 ms 内） | 打开系统键盘；面板也提供系统键盘按钮 |
+| 键盘最右侧按右 / 候选区按左 | 在键盘与候选列表之间切换 |
+| 选择候选词 | 填入并直接搜索 |
+| 菜单键，或长按下方向键 | 从主窗口的歌曲列表跳到底部播放/暂停按钮 |
+| 从快捷跳转的暂停按钮按左 | 聚焦进度条 |
+| 进度条左右键 / 持续长按 | 每次 ±10 秒 / 连续按键加速为 ±30 秒 |
+| 进度条确认键 | 播放或暂停；上下键离开进度条 |
+| 播放栏返回键 | 尝试回到跳转前的歌曲位置 |
 
-软件变化请查看[更新日志](https://github.com/lyswhut/lx-music-mobile/blob/master/CHANGELOG.md)。
+首字母示例：`zjl` → 周杰伦，`qt` → 晴天。候选区合并常用词、历史和在线联想；**不是全曲库的离线拼音搜索索引**。网络、源接口与系统输入法会影响候选和输入体验。旧下拉建议在 TV 模式中被合并到键盘旁的候选区。
 
-软件下载请查看 [GitHub Releases](https://github.com/lyswhut/lx-music-mobile/releases)。
+菜单键可能被设备系统截获，此时用长按下键。若原歌曲视图被虚拟列表回收，返回原焦点可能失败。直播或无有效时长的流不能快进。
 
-使用常见问题请参阅[移动版常见问题](https://lyswhut.github.io/lx-music-doc/mobile/faq)。
+## 手机扫码管理自定义源
 
-目前本项目的原始发布地址只有 [**GitHub**](https://github.com/lyswhut/lx-music-mobile/releases)，其他渠道均为第三方转载发布，与本项目无关！
+1. 电视与手机/电脑连接同一可信局域网。
+2. 打开“设置 → 自定义源 → 局域网管理”。
+3. 扫码或输入电视上完整地址（含 `#` 后临时口令），在浏览器打开管理页。
+4. 上传 JS 文件、粘贴 JS，或输入 HTTP/HTTPS 文件直链，由电视下载并导入；也可查看、启用和删除源。
+5. 导入不会自动启用；选择“启用”后脚本将在电视上运行。仅导入信任的源。
 
-为了提高使用门槛，本软件内的默认设置、UI 操作不以新手友好为目标，所以使用前建议先根据你的喜好浏览调整一遍软件设置，阅读一遍[音乐播放列表机制](https://lyswhut.github.io/lx-music-doc/mobile/faq/playlist)。
+服务仅手动开启，绑定选定的局域网 IPv4 地址，端口范围 9527–9537；关闭窗口、离开应用或 15 分钟后停止。带临时访问口令和 Host/Origin 检查。网页管理通道使用 **HTTP**，不是加密传输，不要向公网映射端口，不要分享有效二维码。源下载最大 2 MB，连接/读取超时 10 秒，最多 5 次重定向，不允许 HTTPS 降级到 HTTP。文件选择入口限制约 1.5 MB，JSON 上传请求限制 2 MB。隔离 Wi-Fi、访客网络或防火墙可能阻止互通。
 
-### 数据同步服务
+## 构建
 
-从 v1.0.0 起，我们发布了一个独立的[数据同步服务](https://github.com/lyswhut/lx-music-sync-server#readme)。如果你有服务器，可以将其部署到服务器上作为私人多端同步服务使用，详情看该项目说明。
+完整步骤见 [BUILDING.md](BUILDING.md)。推荐 Linux x86_64、Node 20、npm、JDK 17 与完整 Android SDK：
 
-## 贡献代码
+```bash
+npm ci
+bash tv/build.sh
+```
 
-本项目欢迎 PR，但为了 PR 能顺利合并，需要注意以下几点：
+在 GitHub Actions 运行 **Build LX Music TV (unofficial)**；主分支推送及手动触发均支持。APK artifact 构建不自动创建 Release。运行构建会使用 GitHub Actions 计算资源。
 
-- 对于添加新功能的 PR，建议在提交 PR 前先创建 Issue 进行说明，以确认该功能是否确实需要；
-- 对于修复 bug 的 PR，请提供修复前后的说明及重现方式；
-- 对于其他类型的 PR，则适当附上说明。
+[版本变化](CHANGELOG_TV.md) · [历史发布索引与验证情况](docs/RELEASES.md) · [上游原始说明](docs/UPSTREAM_README.md)
 
-贡献代码步骤：
+## 验证状态与限制
 
-1. 参照[源码使用方法](https://lyswhut.github.io/lx-music-doc/mobile/use-source-code)设置开发环境；
-2. 克隆本仓库代码并切换至 `dev` 分支进行开发；
-3. 提交 PR 至 `dev` 分支。
+tv.1–tv.5 均经过成功的 CI 编译。用户已反馈基础运行、扫码上传及 tv.4 内置键盘可正常使用；tv.5 播放栏快捷键、焦点恢复和实际快进仍需更多电视实测。构建通过不等于所有遥控器行为都通过验证。全项目 TypeScript 检查有上游既有错误，不能宣称全项目类型检查零错误；新增相关文件曾单独检查，具体以当前日志为准。
 
-<!--
-## 用户界面
+遇到问题请在本仓库 [Issues](https://github.com/ryeq2/lx-music-tv/issues) 提交版本、架构、设备系统、遥控器按键与复现步骤，不要向上游提交仅此分支的 bug。不要上传 token、自定义源私密内容或账号数据。原版更新检查行为未重做为本仓库 OTA；请通过本仓库 Releases 手动更新。
 
-<p><img width="100%" src="https://github.com/lyswhut/lx-music-mobile/blob/master/doc/images/app.png" alt="lx-music mobile UI"></p> -->
+## 协议、上游与第三方
 
-## 项目协议
-
-本项目基于 [Apache License 2.0](https://github.com/lyswhut/lx-music-mobile/blob/master/LICENSE) 许可证发行，以下协议是对于 Apache License 2.0 的补充，如有冲突，以以下协议为准。
-
----
-
-*词语约定：本协议中的“本项目”指 LX Music（洛雪音乐）移动版项目；“使用者”指签署本协议的使用者；“官方音乐平台”指对本项目内置的包括酷我、酷狗、咪咕等音乐源的官方平台统称；“版权数据”指包括但不限于图像、音频、名字等在内的他人拥有所属版权的数据。*
-
-### 一、数据来源
-
-1.1 本项目的各官方平台在线数据来源原理是从其公开服务器中拉取数据（与未登录状态在官方平台 APP 获取的数据相同），经过对数据简单地筛选与合并后进行展示，因此本项目不对数据的合法性、准确性负责。
-
-1.2 本项目本身没有获取某个音频数据的能力，本项目使用的在线音频数据来源来自软件设置内“自定义源”设置所选择的“源”返回的在线链接。例如播放某首歌，本项目所做的只是将希望播放的歌曲名、艺术家等信息传递给“源”，若“源”返回了一个链接，则本项目将认为这就是该歌曲的音频数据而进行使用，至于这是不是正确的音频数据本项目无法校验其准确性，所以使用本项目的过程中可能会出现希望播放的音频与实际播放的音频不对应或者无法播放的问题。
-
-1.3 本项目的非官方平台数据（例如“我的列表”内列表）来自使用者本地系统或者使用者连接的同步服务，本项目不对这些数据的合法性、准确性负责。
-
-### 二、版权数据
-
-2.1 使用本项目的过程中可能会产生版权数据。对于这些版权数据，本项目不拥有它们的所有权。为了避免侵权，使用者务必在 **24 小时内** 清除使用本项目的过程中所产生的版权数据。
-
-### 三、音乐平台别名
-
-3.1 本项目内的官方音乐平台别名为本项目内对官方音乐平台的一个称呼，不包含恶意。如果官方音乐平台觉得不妥，可联系本项目更改或移除。
-
-### 四、资源使用
-
-4.1 本项目内使用的部分包括但不限于字体、图片等资源来源于互联网。如果出现侵权可联系本项目移除。
-
-### 五、免责声明
-
-5.1 由于使用本项目产生的包括由于本协议或由于使用或无法使用本项目而引起的任何性质的任何直接、间接、特殊、偶然或结果性损害（包括但不限于因商誉损失、停工、计算机故障或故障引起的损害赔偿，或任何及所有其他商业损害或损失）由使用者负责。
-
-### 六、使用限制
-
-6.1 本项目完全免费，且开源发布于 GitHub 面向全世界人用作对技术的学习交流。本项目不对项目内的技术可能存在违反当地法律法规的行为作保证。
-
-6.2 **禁止在违反当地法律法规的情况下使用本项目。** 对于使用者在明知或不知当地法律法规不允许的情况下使用本项目所造成的任何违法违规行为由使用者承担，本项目不承担由此造成的任何直接、间接、特殊、偶然或结果性责任。
-
-### 七、版权保护
-
-7.1 音乐平台不易，请尊重版权，支持正版。
-
-### 八、非商业性质
-
-8.1 本项目仅用于对技术可行性的探索及研究，不接受任何商业（包括但不限于广告等）合作及捐赠。
-
-### 九、接受协议
-
-9.1 若你使用了本项目，即代表你接受本协议。
-
----
-
-若对此有疑问请 mail to: lyswhut+qq.com (请将 `+` 替换成 `@`)
+- 根目录 [LICENSE](LICENSE) 保留上游 Apache License 2.0 原文。
+- 上游 README 另载补充条款，见 [原文存档](docs/UPSTREAM_TERMS.md)，包括非商业性质、合法使用和版权要求。本仓库不删除或擅自改写这些声明，也不声称 Apache-2.0 原文可以被任意追加限制；分发者应同时审阅上游声明并自行评估两者关系。
+- [NOTICE](NOTICE) 标明上游来源与 TV 修改；[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 `third_party/licenses/` 保存直接引入组件的说明和许可。各依赖自身协议仍然有效，不能将全部第三方代码统一重新授权为本仓库协议。
+- 明确修改过的上游文本源码保留原注释，并附 TV 分支修改标记。原始源码出处：上游 v1.9.4，提交 `c7ea485b7c4009fb708c043b4003269ddbe1b54f`；TV 改动曾先发布于 [ryeq2/lx-music-mobile 的 tv 分支](https://github.com/ryeq2/lx-music-mobile/tree/tv)。
+- 本分支不提供付费服务、不附带广告、不接受商业合作或捐赠。请尊重版权并支持正版；项目名称、图标与商标权利归各自权利人，不意味着官方授权背书。
